@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thungaar Village - Authentic Taste & Products</title>
+    <!-- Font Awesome for icons -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- Floating particles for a subtle background animation -->
+    <div class="floating-particles" id="particles"></div>
+
+    <!-- Header section with navigation and cart icon -->
+    <header class="header" id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">🏘️ Thungaar Village</a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#products" class="nav-link">Products</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                </ul>
+            </nav>
+    </header>
+
+    <!-- Hero section with video background -->
+    <section id="home" class="hero">
+        <video class="video-background" autoplay muted loop>
+            <source src="https://cdn.pixabay.com/vimeo/219761869/village-17052.mp4?width=1280&hash=47e1e30d8e1bf51a8a4a4d879a89d0f1eede8b64" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Welcome to Our Village</h1>
+            <p>Authentic taste and vibes that make our mood & uplift it</p>
+            <a href="#products" class="btn">Explore Products</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="section">
+        <div class="container">
+            <h2 class="section-title">Our Authentic Products</h2>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded here dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="about-section">
+                <h2 class="section-title">Ready to dive in authentic taste of Godhwal shop now</h2>
+                <p style="text-align: center; font-size: 1.3rem; color: #666; margin-bottom: 2rem; position: relative; z-index: 1;">
+                    We are here to present you some authentic Godhwal items, 
+                    directly from our village's kitchen with authentic taste and vibes that make our mood & uplift it.
+                </p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <div class="feature-icon">🌾</div>
+                        <h3>Farm Fresh</h3>
+                        <p>Directly sourced from local farms with traditional methods</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🏠</div>
+                        <h3>Village Made</h3>
+                        <p>Handcrafted in our village kitchen with generations of expertise</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">✨</div>
+                        <h3>Authentic Taste</h3>
+                        <p>Original recipes passed down through generations</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🚚</div>
+                        <h3>Fresh Delivery</h3>
+                        <p>Quick delivery to preserve the authentic taste and quality</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <button class="close-cart" onclick="toggleCart()">×</button>
+        </div>
+        <div id="cartItems">
+            <!-- Cart items will be displayed here dynamically -->
+        </div>
+        <div class="cart-total">
+            <h3>Total: ₹<span id="cartTotal">0</span></h3>
+            <button class="checkout-btn" onclick="proceedToCheckout()">Proceed to Checkout</button>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="container">
+                <p>&copy; 2025 Thungaar Village. Bringing authentic taste to your doorstep.</p>
+                <p>Made with ❤️ for preserving traditional flavors</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Modal for Alerts/Confirms -->
+    <div id="customModalOverlay" class="custom-modal-overlay">
+        <div class="custom-modal">
+            <p id="customModalMessage" class="custom-modal-message"></p>
+            <div id="customModalButtons" class="custom-modal-buttons">
+                <!-- Buttons will be added here dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Razorpay script -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

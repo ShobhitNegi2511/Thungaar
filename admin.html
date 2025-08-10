@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thungaar Village - Admin Panel</title>
+    <!-- Font Awesome for icons -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+    <!-- Sync Status Indicator -->
+    <div id="syncStatus" class="sync-status">
+        <i class="fas fa-sync-alt"></i> Connected & Synced
+    </div>
+
+    <!-- Header -->
+    <header class="admin-header">
+        <div class="admin-nav">
+            <div class="admin-logo">🏘️ Thungaar Village - Admin</div>
+            <div class="admin-user">
+                <span><i class="fas fa-user-circle"></i> Admin</span>
+                <a href="#" class="view-site-btn" onclick="viewMainSite()">
+                    <i class="fas fa-external-link-alt"></i> View Site
+                </a>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Admin Panel Container -->
+    <div class="admin-container">
+        <div class="admin-tabs">
+            <button class="tab-btn active" onclick="showTab('dashboard', this)">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </button>
+            <button class="tab-btn" onclick="showTab('products', this)">
+                <i class="fas fa-box"></i> Products
+            </button>
+            <button class="tab-btn" onclick="showTab('orders', this)">
+                <i class="fas fa-shopping-cart"></i> Orders
+            </button>
+            <button class="tab-btn" onclick="showTab('settings', this)">
+                <i class="fas fa-cog"></i> Settings
+            </button>
+        </div>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <h2 style="margin-bottom: 2rem; color: #333;">Dashboard Overview</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalProducts">0</div>
+                    <div class="stat-label">Total Products</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalOrders">0</div>
+                    <div class="stat-label">Total Orders</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalRevenue">0</div>
+                    <div class="stat-label">Total Revenue</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="pendingOrders">0</div>
+                    <div class="stat-label">Pending Orders</div>
+                </div>
+            </div>
+            
+            <div style="background: #f8f9fa; padding: 2rem; border-radius: 10px; margin-top: 2rem;">
+                <h3 style="margin-bottom: 1rem; color: #333;">
+                    <i class="fas fa-info-circle" style="color: #1abc9c;"></i> Real-Time Sync Status
+                </h3>
+                <p style="color: #666; margin-bottom: 1rem;">
+                    Your admin panel is connected in real-time with the main website. Any changes you make here will immediately reflect on the live site.
+                </p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                    <div style="background: white; padding: 1rem; border-radius: 8px; text-align: center;">
+                        <i class="fas fa-sync-alt" style="color: #28a745; font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+                        <div style="font-weight: 600; color: #333;">Auto Sync</div>
+                        <div style="font-size: 0.9rem; color: #666;">Changes sync instantly</div>
+                    </div>
+                    <div style="background: white; padding: 1rem; border-radius: 8px; text-align: center;">
+                        <i class="fas fa-database" style="color: #1abc9c; font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+                        <div style="font-weight: 600; color: #333;">Local Storage</div>
+                        <div style="font-size: 0.9rem; color: #666;">Data persists locally</div>
+                    </div>
+                    <div style="background: white; padding: 1rem; border-radius: 8px; text-align: center;">
+                        <i class="fas fa-bolt" style="color: #ffc107; font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+                        <div style="font-weight: 600; color: #333;">Live Updates</div>
+                        <div style="font-size: 0.9rem; color: #666;">No page refresh needed</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Tab -->
+        <div id="products" class="tab-content">
+            <h2 style="margin-bottom: 2rem; color: #333;">Product Management</h2>
+            
+            <div class="add-product-form">
+                <div class="form-group">
+                    <label for="productName">Product Name</label>
+                    <input type="text" id="productName" placeholder="Enter product name">
+                </div>
+                <div class="form-group">
+                    <label for="productPrice">Price (₹)</label>
+                    <input type="number" id="productPrice" placeholder="Enter price">
+                </div>
+                <div class="form-group">
+                    <label for="productWeight">Weight/Quantity</label>
+                    <input type="text" id="productWeight" placeholder="e.g., 500g, 1kg">
+                </div>
+                <div class="form-group">
+                    <label for="productQuantity">Stock Quantity</label>
+                    <input type="number" id="productQuantity" placeholder="Enter available quantity" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="productImage">Product Image</label>
+                    <div class="file-upload-container" onclick="document.getElementById('productImage').click()">
+                        <input type="file" id="productImage" class="file-upload-input" accept="image/*" onchange="handleImageUpload(this, 'productImagePreview')">
+                        <div class="file-upload-content">
+                            <div class="file-upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <div class="file-upload-text">Click to upload image</div>
+                            <div class="file-upload-hint">or drag and drop here</div>
+                        </div>
+                    </div>
+                    <div id="productImagePreview" class="image-preview-container" style="display: none;">
+                        <img id="productImagePreviewImg" class="image-preview" src="" alt="Preview">
+                        <br>
+                        <button type="button" class="remove-image-btn" onclick="removeImage('productImagePreview', 'productImage')">
+                            <i class="fas fa-trash"></i> Remove Image
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group" style="grid-column: 1 / -1;">
+                    <label for="productDescription">Description</label>
+                    <textarea id="productDescription" placeholder="Enter product description"></textarea>
+                </div>
+                <div class="form-group" style="grid-column: 1 / -1;">
+                    <button class="btn-primary" onclick="addProduct()">
+                        <i class="fas fa-plus"></i> Add Product
+                    </button>
+                </div>
+            </div>
+
+            <div id="productsTableContainer">
+                <table class="products-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Weight</th>
+                            <th>Quantity</th>
+                            <th>Description</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody">
+                        <!-- Products will be loaded here dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Orders Tab -->
+        <div id="orders" class="tab-content">
+            <h2 style="margin-bottom: 2rem; color: #333;">Order Management</h2>
+            
+            <div id="ordersTableContainer">
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer Details</th>
+                            <th>Products</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTableBody">
+                        <!-- Orders will be loaded here dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="settings" class="tab-content">
+            <h2 style="margin-bottom: 2rem; color: #333;">Settings</h2>
+            
+            <div class="add-product-form">
+                <div class="form-group">
+                    <label for="siteName">Site Name</label>
+                    <input type="text" id="siteName" value="Thungaar Village">
+                </div>
+                <div class="form-group">
+                    <label for="siteTagline">Site Tagline</label>
+                    <input type="text" id="siteTagline" value="Authentic taste and vibes that make our mood & uplift it">
+                </div>
+                <div class="form-group">
+                    <label for="razorpayKey">Razorpay Key</label>
+                    <input type="text" id="razorpayKey" value="rzp_test_1DP5mmOlF5G5ag">
+                </div>
+                <div class="form-group">
+                    <label for="deliveryCharge">Delivery Charge (₹)</label>
+                    <input type="number" id="deliveryCharge" value="0">
+                </div>
+                <div class="form-group" style="grid-column: 1 / -1;">
+                    <label for="aboutText">About Text</label>
+                    <textarea id="aboutText">We are here to present you some authentic Godhwal items, directly from our village's kitchen with authentic taste and vibes that make our mood & uplift it.</textarea>
+                </div>
+                <div class="form-group" style="grid-column: 1 / -1;">
+                    <button class="btn-primary" onclick="saveSettings()">
+                        <i class="fas fa-save"></i> Save Settings
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Product Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Product</h3>
+                <button class="close-modal" onclick="closeEditModal()">&times;</button>
+            </div>
+            <div class="add-product-form">
+                <div class="form-group">
+                    <label for="editProductName">Product Name</label>
+                    <input type="text" id="editProductName">
+                </div>
+                <div class="form-group">
+                    <label for="editProductPrice">Price (₹)</label>
+                    <input type="number" id="editProductPrice">
+                </div>
+                <div class="form-group">
+                    <label for="editProductWeight">Weight/Quantity</label>
+                    <input type="text" id="editProductWeight">
+                </div>
+                <div class="form-group">
+                    <label for="editProductQuantity">Stock Quantity</label>
+                    <input type="number" id="editProductQuantity" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="editProductImage">Product Image</label>
+                    <div class="file-upload-container" onclick="document.getElementById('editProductImage').click()">
+                        <input type="file" id="editProductImage" class="file-upload-input" accept="image/*" onchange="handleImageUpload(this, 'editProductImagePreview')">
+                        <div class="file-upload-content">
+                            <div class="file-upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <div class="file-upload-text">Click to upload new image</div>
+                            <div class="file-upload-hint">or drag and drop here</div>
+                        </div>
+                    </div>
+                    <div id="editProductImagePreview" class="image-preview-container" style="display: none;">
+                        <img id="editProductImagePreviewImg" class="image-preview" src="" alt="Preview">
+                        <br>
+                        <button type="button" class="remove-image-btn" onclick="removeImage('editProductImagePreview', 'editProductImage')">
+                            <i class="fas fa-trash"></i> Remove Image
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group" style="grid-column: 1 / -1;">
+                    <label for="editProductDescription">Description</label>
+                    <textarea id="editProductDescription"></textarea>
+                </div>
+                <div class="form-group" style="grid-column: 1 / -1;">
+                    <button class="btn-primary" onclick="updateProduct()">
+                        <i class="fas fa-save"></i> Update Product
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Modal for Alerts/Confirms -->
+    <div id="customModalOverlay" class="custom-modal-overlay">
+        <div class="custom-modal">
+            <p id="customModalMessage" class="custom-modal-message"></p>
+            <div id="customModalButtons" class="custom-modal-buttons">
+                <!-- Buttons will be added here dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/admin.js"></script>
+</body>
+</html>
